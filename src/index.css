@@ -1,0 +1,344 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Mobile-First Design */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Touch-friendly interactions */
+  @media (hover: none) and (pointer: coarse) {
+    button, a, [role="button"] {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up-delayed {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 3s ease-in-out infinite 1.5s;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 1s ease-out;
+}
+
+.animate-slide-up-delayed {
+  animation: slide-up-delayed 1s ease-out 0.3s both;
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Ethiopian Heritage Hotel Colors */
+    --background: 45 20% 96%;
+    --foreground: 25 25% 12%;
+
+    --card: 45 25% 98%;
+    --card-foreground: 25 25% 12%;
+
+    --popover: 45 25% 98%;
+    --popover-foreground: 25 25% 12%;
+
+    --primary: 120 55% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 35% 88%;
+    --secondary-foreground: 25 25% 15%;
+
+    --muted: 45 20% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 45 75% 55%;
+    --accent-foreground: 25 25% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 20% 85%;
+    --input: 45 20% 90%;
+    --ring: 120 55% 35%;
+
+    /* Ethiopian Cultural Heritage Tokens */
+    --ethiopian-green: 120 55% 35%;
+    --ethiopian-yellow: 45 75% 55%;
+    --ethiopian-red: 0 65% 45%;
+    --coffee-dark: 25 45% 20%;
+    --coffee-medium: 30 40% 30%;
+    --coffee-light: 35 35% 45%;
+    --highlands-green: 140 45% 32%;
+    --mountain-blue: 200 30% 40%;
+    --saba-gold: 45 70% 58%;
+    --tej-honey: 42 75% 62%;
+    --berbere-spice: 15 55% 42%;
+    --teff-grain: 30 30% 35%;
+    --injera-cream: 45 25% 92%;
+    --axum-stone: 35 20% 55%;
+    --habesha-bronze: 25 40% 45%;
+    --cultural-shadow: 25 35% 15%;
+
+    /* Ethiopian Cultural Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--ethiopian-green)) 0%, hsl(var(--highlands-green)) 30%, hsl(var(--coffee-dark)) 70%, hsl(var(--berbere-spice)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--injera-cream)) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(var(--saba-gold)) 0%, hsl(var(--tej-honey)) 100%);
+    --gradient-ethiopian: linear-gradient(135deg, hsl(var(--ethiopian-green)) 0%, hsl(var(--ethiopian-yellow)) 50%, hsl(var(--ethiopian-red)) 100%);
+    --gradient-coffee: linear-gradient(135deg, hsl(var(--coffee-dark)) 0%, hsl(var(--coffee-medium)) 50%, hsl(var(--berbere-spice)) 100%);
+    --gradient-highlands: linear-gradient(135deg, hsl(var(--highlands-green)) 0%, hsl(var(--mountain-blue)) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(var(--cultural-shadow) / 0.7) 100%);
+
+    /* Ethiopian Cultural Shadows & Effects */
+    --shadow-luxury: 0 25px 50px -12px hsl(var(--cultural-shadow) / 0.25);
+    --shadow-card: 0 10px 40px -10px hsl(var(--ethiopian-green) / 0.15);
+    --shadow-button: 0 4px 20px -4px hsl(var(--saba-gold) / 0.4);
+    --shadow-elegant: 0 8px 24px -8px hsl(var(--coffee-dark) / 0.12);
+    --shadow-soft: 0 2px 8px -2px hsl(var(--coffee-medium) / 0.08);
+    --shadow-cultural: 0 15px 35px -10px hsl(var(--berbere-spice) / 0.2);
+    --shadow-ethiopian: 0 12px 30px -8px hsl(var(--ethiopian-red) / 0.15);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 45 20% 95%;
+
+    --card: 25 25% 10%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 25 25% 10%;
+    --popover-foreground: 45 20% 95%;
+
+    --primary: 45 75% 55%;
+    --primary-foreground: 25 25% 8%;
+
+    --secondary: 25 15% 15%;
+    --secondary-foreground: 45 20% 90%;
+
+    --muted: 25 15% 15%;
+    --muted-foreground: 35 10% 65%;
+
+    --accent: 120 55% 35%;
+    --accent-foreground: 45 20% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 45 20% 95%;
+
+    --border: 25 15% 18%;
+    --input: 25 15% 18%;
+    --ring: 45 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1;
+  }
+}
+
+@layer components {
+  /* Professional Component Styles */
+  .glass-effect {
+    @apply backdrop-blur-md bg-card/80 border border-border/50;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-ethiopian bg-clip-text text-transparent;
+  }
+
+  .text-gradient-coffee {
+    @apply bg-gradient-coffee bg-clip-text text-transparent;
+  }
+
+  .text-gradient-highlands {
+    @apply bg-gradient-highlands bg-clip-text text-transparent;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-luxury;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Professional Cards */
+  .professional-card {
+    @apply bg-card/95 backdrop-blur-sm border border-border/50 rounded-xl shadow-elegant hover:shadow-luxury transition-all duration-300;
+  }
+
+  /* Enhanced Typography */
+  .text-hero {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight;
+  }
+
+  .text-section {
+    @apply text-3xl md:text-4xl font-bold mb-6 tracking-tight;
+  }
+
+  .text-subtle {
+    @apply text-muted-foreground leading-relaxed;
+  }
+}
+
+/* Professional Responsive Utilities */
+@layer utilities {
+  .container-responsive {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .text-responsive-xl {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl;
+  }
+  
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl md:text-2xl;
+  }
+  
+  .text-responsive-base {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+  
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+  
+  .grid-responsive-2 {
+    @apply grid grid-cols-1 lg:grid-cols-2;
+  }
+  
+  .gap-responsive {
+    @apply gap-4 sm:gap-6 lg:gap-8;
+  }
+  
+  .padding-responsive {
+    @apply p-4 sm:p-6 lg:p-8;
+  }
+  
+  .margin-responsive {
+    @apply m-4 sm:m-6 lg:m-8;
+  }
+  
+  /* Professional Button Styles */
+  .btn-primary-responsive {
+    @apply bg-gradient-to-r from-primary to-orange-500 hover:from-primary/90 hover:to-orange-600 text-white font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary-responsive {
+    @apply bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-all duration-300 transform hover:scale-105;
+  }
+  
+  /* Professional Card Styles */
+  .card-responsive {
+    @apply bg-card border border-border rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 p-4 sm:p-6;
+  }
+  
+  /* Professional Text Styles */
+  .heading-responsive {
+    @apply font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight;
+  }
+  
+  .subheading-responsive {
+    @apply font-semibold text-xl sm:text-2xl md:text-3xl leading-tight;
+  }
+  
+  .body-responsive {
+    @apply text-base sm:text-lg leading-relaxed;
+  }
+  
+  .caption-responsive {
+    @apply text-sm sm:text-base text-muted-foreground;
+  }
+}
