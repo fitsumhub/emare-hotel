@@ -55,7 +55,7 @@ export function HotelFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-hero text-white relative overflow-hidden">
+    <footer className="bg-gradient-coffee text-injera-cream relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
@@ -69,11 +69,11 @@ export function HotelFooter() {
             {/* Hotel Information */}
             <div className="space-y-6">
               <div>
-                <h3 className="text-2xl font-bold mb-2 text-gradient-gold bg-gradient-gold bg-clip-text text-transparent">
+                <h3 className="text-2xl font-bold mb-2 text-gradient-gold">
                   ኤማሬ ሆቴል
                 </h3>
-                <p className="text-xl font-medium">EMARE HOTEL & RESTAURANT</p>
-                <Badge variant="outline" className="mt-2 border-saba-gold text-saba-gold">
+                <p className="text-xl font-medium text-injera-cream">EMARE HOTEL & RESTAURANT</p>
+                <Badge variant="outline" className="mt-2 border-saba-gold text-saba-gold bg-card/80">
                   <Star className="w-3 h-3 mr-1 fill-current" />
                   Premium Ethiopian Hospitality
                 </Badge>
@@ -108,7 +108,7 @@ export function HotelFooter() {
 
             {/* Quick Links */}
             <div className="space-y-6">
-              <h4 className="text-xl font-bold mb-4">Quick Links</h4>
+              <h4 className="text-xl font-bold mb-4 text-injera-cream">Quick Links</h4>
               <div className="grid grid-cols-1 gap-3">
                 <a href="#menu" className="flex items-center gap-2 text-white/90 hover:text-saba-gold transition-colors group">
                   <Utensils className="w-4 h-4 group-hover:scale-110 transition-transform" />
@@ -135,7 +135,7 @@ export function HotelFooter() {
 
             {/* Business Hours & Amenities */}
             <div className="space-y-6">
-              <h4 className="text-xl font-bold mb-4">Business Hours</h4>
+              <h4 className="text-xl font-bold mb-4 text-injera-cream">Business Hours</h4>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-saba-gold" />
@@ -161,7 +161,7 @@ export function HotelFooter() {
               </div>
 
               <div className="pt-4">
-                <h5 className="font-semibold mb-3">Amenities</h5>
+                <h5 className="font-semibold mb-3 text-injera-cream">Amenities</h5>
                 <div className="flex flex-wrap gap-2">
                   <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
                     <Wifi className="w-3 h-3 mr-1" />
@@ -181,11 +181,11 @@ export function HotelFooter() {
 
             {/* Newsletter & Social */}
             <div className="space-y-6">
-              <h4 className="text-xl font-bold mb-4">Stay Connected</h4>
+              <h4 className="text-xl font-bold mb-4 text-injera-cream">Stay Connected</h4>
               
               {/* Newsletter Signup */}
               <div className="space-y-4">
-                <p className="text-white/90 text-sm">
+                <p className="text-injera-cream/90 text-sm">
                   Subscribe to receive special offers and Ethiopian cultural events updates.
                 </p>
                 <form onSubmit={handleNewsletterSubmit} className="space-y-3">
@@ -194,13 +194,13 @@ export function HotelFooter() {
                     placeholder="Enter your email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:border-saba-gold"
+                    className="bg-card/40 border-injera-cream/30 text-injera-cream placeholder:text-injera-cream/60 focus:border-saba-gold"
                     required
                   />
                   <Button 
                     type="submit" 
                     disabled={isSubscribing}
-                    className="w-full bg-saba-gold hover:bg-tej-honey text-coffee-dark font-medium"
+                    className="w-full bg-saba-gold hover:bg-tej-honey text-coffee-dark font-medium shadow-button"
                   >
                     {isSubscribing ? (
                       "Subscribing..."
@@ -216,7 +216,7 @@ export function HotelFooter() {
 
               {/* Review Submission */}
               <div className="space-y-4">
-                <p className="text-white/90 text-sm">
+                <p className="text-injera-cream/90 text-sm">
                   Share your experience with us and help other guests.
                 </p>
                 <Dialog>
@@ -243,7 +243,7 @@ export function HotelFooter() {
 
               {/* Social Media Links */}
               <div className="space-y-4">
-                <h5 className="font-semibold">Follow Us</h5>
+                <h5 className="font-semibold text-injera-cream">Follow Us</h5>
                 <div className="flex gap-3">
                   <Button size="sm" variant="outline" className="border-white/20 text-white hover:bg-saba-gold hover:text-coffee-dark hover:border-saba-gold">
                     <Facebook className="w-4 h-4" />

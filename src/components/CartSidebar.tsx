@@ -100,7 +100,7 @@ export const CartSidebar = React.memo<CartSidebarProps>(({
 
   return (
     <Sheet open={isOpen} onOpenChange={handleClose}>
-      <SheetContent side="right" className="w-full sm:max-w-lg overflow-y-auto">
+      <SheetContent side="right" className="w-full sm:max-w-lg overflow-y-auto glass-effect border-l border-border/60">
         <SheetHeader className="space-y-2">
           <SheetTitle className="flex items-center gap-2">
             <ShoppingBag className="h-5 w-5" />
@@ -116,7 +116,7 @@ export const CartSidebar = React.memo<CartSidebarProps>(({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex flex-col h-full py-4">
+        <div className="flex flex-col h-full py-4 space-y-4">
           {step === 'location' && (
             <LocationSelection
               onLocationSelect={handleLocationSelect}
@@ -148,9 +148,9 @@ export const CartSidebar = React.memo<CartSidebarProps>(({
                 <>
                   {/* Cart Items */}
                   <div className="flex-1 overflow-y-auto py-4">
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       {items.map((item) => (
-                        <div key={item.id} className="flex items-center gap-3 bg-card rounded-lg p-3">
+                        <div key={item.id} className="flex items-center gap-3 card-responsive">
                           <img 
                             src={item.image} 
                             alt={item.name}

@@ -68,9 +68,9 @@ export const ReviewsSection: React.FC = () => {
 
   const getServiceBadge = (service: string) => {
     const colors = {
-      restaurant: 'bg-green-100 text-green-800',
-      hotel: 'bg-blue-100 text-blue-800',
-      'room-service': 'bg-purple-100 text-purple-800'
+      restaurant: 'bg-ethiopian-green/10 text-ethiopian-green',
+      hotel: 'bg-mountain-blue/10 text-mountain-blue',
+      'room-service': 'bg-saba-gold/10 text-saba-gold'
     };
     return colors[service as keyof typeof colors] || 'bg-gray-100 text-gray-800';
   };
@@ -85,37 +85,37 @@ export const ReviewsSection: React.FC = () => {
   };
 
   return (
-    <section id="reviews" className="py-20 bg-gradient-to-b from-background to-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+    <section id="reviews" className="section-shell bg-gradient-to-b from-background to-muted/30">
+      <div className="section-inner">
+        <div className="section-header fade-in">
+          <h2 className="section-title text-gradient-coffee">
             Customer Reviews
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="section-subtitle">
             Hear what our guests say about their experience at Emare Hotel
           </p>
         </div>
 
         {/* Review Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          <Card className="text-center">
+        <div className="grid-responsive gap-responsive mb-12">
+          <Card className="text-center professional-card">
             <CardContent className="pt-6">
               <div className="flex items-center justify-center gap-2 mb-2">
-                <Star className="h-6 w-6 fill-yellow-400 text-yellow-400" />
+                <Star className="h-6 w-6 text-saba-gold fill-saba-gold" />
                 <span className="text-3xl font-bold">{averageRating.toFixed(1)}</span>
               </div>
               <p className="text-muted-foreground">Average Rating</p>
             </CardContent>
           </Card>
           
-          <Card className="text-center">
+          <Card className="text-center professional-card">
             <CardContent className="pt-6">
               <div className="text-3xl font-bold mb-2">{totalReviews}</div>
               <p className="text-muted-foreground">Total Reviews</p>
             </CardContent>
           </Card>
           
-          <Card className="text-center">
+          <Card className="text-center professional-card">
             <CardContent className="pt-6">
               <div className="text-3xl font-bold mb-2">98%</div>
               <p className="text-muted-foreground">Would Recommend</p>
@@ -197,7 +197,7 @@ export const ReviewsSection: React.FC = () => {
             </CardContent>
           </Card>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid-responsive gap-responsive">
             {filteredReviews.map((review) => (
             <Card key={review.id} className="hover:shadow-lg transition-shadow duration-200">
               <CardHeader className="pb-3">

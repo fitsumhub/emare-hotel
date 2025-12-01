@@ -32,7 +32,8 @@ export const PaymentCallback: React.FC<PaymentCallbackProps> = ({ txRef }) => {
         const response = await ChapaService.verifyPayment(transactionRef);
         
         if (response.status === 'success') {
-          setPaymentData(response.data);
+          // For now, verifyPayment returns a rich object directly
+          setPaymentData(response);
           setPaymentStatus('success');
         } else {
           setError('Payment verification failed');

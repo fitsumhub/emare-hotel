@@ -130,10 +130,10 @@ export const ServicesSection = React.memo(() => {
   }, []);
 
   return (
-    <section id="services" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="services" className="section-shell bg-background">
+      <div className="section-inner">
         {/* StayServe Brand Header */}
-        <div className="text-center mb-16 fade-in">
+        <div className="section-header fade-in">
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="w-12 h-12 bg-gradient-hero rounded-xl flex items-center justify-center">
               <Sparkles className="h-6 w-6 text-primary-foreground" />
@@ -145,13 +145,15 @@ export const ServicesSection = React.memo(() => {
               <p className="text-sm text-muted-foreground">Professional Hotel Services</p>
             </div>
           </div>
-          <h2 className="text-section">{content.servicesTitle || "Exceptional Services at Your Fingertips"}</h2>
-          <p className="text-lg text-subtle max-w-2xl mx-auto">
+          <h2 className="section-title text-gradient-highlands">
+            {content.servicesTitle || "Exceptional Services at Your Fingertips"}
+          </h2>
+          <p className="section-subtitle">
             {content.servicesDescription || "Experience world-class hospitality with our comprehensive suite of professional services, available 24/7 for your comfort and convenience."}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid-responsive gap-responsive">
           {services.map((service) => (
             <Card key={service.id} className="group professional-card hover-lift relative overflow-hidden fade-in border-2 hover:border-primary/20 transition-all duration-300">
               {service.popular && (

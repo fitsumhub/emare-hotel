@@ -114,14 +114,14 @@ export const MenuSection = React.memo<MenuSectionProps>(({ onAddToCart }) => {
   }, []);
 
   return (
-    <section id="menu" className="py-16 sm:py-20 bg-gradient-to-b from-background to-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-8 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">
+    <section id="menu" className="section-shell bg-gradient-to-b from-background to-muted/30">
+      <div className="section-inner">
+        <div className="section-header fade-in">
+          <h2 className="section-title bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">
             Our Exquisite Menu
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-            Discover culinary excellence with our chef's carefully crafted dishes, 
+          <p className="section-subtitle">
+            Discover culinary excellence with our chef&apos;s carefully crafted dishes, 
             made from the finest ingredients and served with passion.
           </p>
         </div>
@@ -196,7 +196,7 @@ export const MenuSection = React.memo<MenuSectionProps>(({ onAddToCart }) => {
         </div>
 
         {/* Menu Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+        <div className="grid-responsive gap-responsive">
           {filteredItems.map((item) => (
             <Card key={item.id} className="group professional-card hover-lift overflow-hidden fade-in relative">
               <div className="relative">

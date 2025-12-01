@@ -12,6 +12,8 @@ export function useAdminAuth() {
   }, []);
 
   const login = () => {
+    // Persist admin auth status for page reloads
+    localStorage.setItem('isAdminAuthenticated', 'true');
     setIsAuthenticated(true);
   };
 

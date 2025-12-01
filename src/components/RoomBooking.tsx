@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,6 +13,7 @@ import { Calendar as CalendarIcon, Users, Bed, Wifi, Car, Coffee, Star, CheckCir
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { ChapaService } from '@/lib/chapaService';
 
 interface Room {
   id: string;
@@ -76,8 +77,7 @@ const rooms: Room[] = [
   }
 ];
 
-export const RoomBooking: React.FC = () => {
-  const [bookingData, setBookingData] = useState<BookingData>({
+const initialBookingData: BookingData = {
     checkIn: undefined,
     checkOut: undefined,
     guests: 1,
@@ -89,13 +89,29 @@ export const RoomBooking: React.FC = () => {
       email: '',
       phone: ''
     }
-  });
+};
+
+export const RoomBooking: React.FC = () => {
+  const [bookingData, setBookingData] = useState<BookingData>(initialBookingData);
 
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+  const [detailsRoom, setDetailsRoom] = useState<Room | null>(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [showCalendar, setShowCalendar] = useState<'checkIn' | 'checkOut' | null>(null);
   const [isBooking, setIsBooking] = useState(false);
   const [isBookingSuccess, setIsBookingSuccess] = useState(false);
+  const [isPaying, setIsPaying] = useState(false);
   const { toast } = useToast();
+
+  const staySummary = useMemo(() => {
+    if (!bookingData.checkIn || !bookingData.checkOut || !selectedRoom) return null;
+    const nights = Math.ceil(
+      (bookingData.checkOut.getTime() - bookingData.checkIn.getTime()) / (1000 * 60 * 60 * 24)
+    );
+    if (nights <= 0) return null;
+    const totalPrice = selectedRoom.price * nights;
+    return { nights, totalPrice };
+  }, [bookingData.checkIn, bookingData.checkOut, selectedRoom]);
 
   const handleBooking = async () => {
     // Validate required fields
@@ -187,21 +203,73 @@ export const RoomBooking: React.FC = () => {
     }
   };
 
+  const handleBookingAndPay = async () => {
+    if (!staySummary || !selectedRoom || !bookingData.checkIn || !bookingData.checkOut) {
+      toast({
+        title: 'Complete your stay details first',
+        description: 'Please select a room and valid check-in and check-out dates.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    const { firstName, lastName, email, phone } = bookingData.customerInfo;
+    if (!firstName || !lastName || !email || !phone) {
+      toast({
+        title: 'Customer details required',
+        description: 'Please fill in your name, email, and phone number before payment.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    try {
+      setIsPaying(true);
+      await ChapaService.initializePayment({
+        firstName,
+        lastName,
+        email,
+        phoneNumber: phone,
+        amount: staySummary.totalPrice,
+        currency: 'ETB',
+        callbackUrl: '/payment-callback',
+        returnUrl: '/payment-success',
+        metadata: {
+          type: 'room_booking',
+          roomId: selectedRoom.id,
+          roomName: selectedRoom.name,
+          checkIn: bookingData.checkIn.toISOString(),
+          checkOut: bookingData.checkOut.toISOString(),
+          guests: bookingData.guests,
+        },
+      });
+    } catch (error) {
+      console.error('Room payment error:', error);
+      toast({
+        title: 'Payment failed or cancelled',
+        description: 'We could not complete your payment. You can try again or submit a booking request.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsPaying(false);
+    }
+  };
+
   return (
-    <section id="booking" className="py-16 sm:py-20 bg-gradient-to-b from-muted/30 to-background">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-8 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+    <section id="rooms" className="section-shell bg-gradient-to-b from-muted/30 to-background">
+      <div className="section-inner">
+        <div className="section-header fade-in">
+          <h2 className="section-title bg-gradient-highlands bg-clip-text text-transparent">
             Book Your Stay
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
+          <p className="section-subtitle">
             Experience luxury accommodation in the heart of Addis Ababa
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid-responsive-2 gap-responsive items-start">
           {/* Booking Form */}
-          <Card className="h-fit">
+          <Card className="h-fit professional-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CalendarIcon className="h-5 w-5" />
@@ -294,7 +362,16 @@ export const RoomBooking: React.FC = () => {
                 
                 <div className="space-y-2">
                   <Label htmlFor="roomType">Room Type</Label>
-                  <Select value={bookingData.roomType} onValueChange={(value) => setBookingData(prev => ({ ...prev, roomType: value }))}>
+                  <Select
+                    value={bookingData.roomType}
+                    onValueChange={(value) => {
+                      setBookingData(prev => ({ ...prev, roomType: value }));
+                      const matchedRoom = rooms.find(room => room.type === value);
+                      if (matchedRoom) {
+                        setSelectedRoom(matchedRoom);
+                      }
+                    }}
+                  >
                     <SelectTrigger>
                       <Bed className="h-4 w-4 mr-2" />
                       <SelectValue placeholder="Select room type" />
@@ -307,6 +384,25 @@ export const RoomBooking: React.FC = () => {
                   </Select>
                 </div>
               </div>
+
+              {/* Stay Summary */}
+              {staySummary && (
+                <div className="rounded-xl border border-border/70 bg-muted/40 p-4 flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm text-muted-foreground">Stay summary</p>
+                    <p className="font-semibold">
+                      {staySummary.nights} night{staySummary.nights !== 1 ? 's' : ''} in{' '}
+                      {selectedRoom?.name}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-muted-foreground">Estimated total</p>
+                    <p className="text-xl font-bold text-primary">
+                      {staySummary.totalPrice.toFixed(2)} ETB
+                    </p>
+                  </div>
+                </div>
+              )}
 
               {/* Special Requests */}
               <div className="space-y-2">
@@ -383,33 +479,58 @@ export const RoomBooking: React.FC = () => {
                 </div>
               </div>
 
-              <Button 
-                onClick={handleBooking}
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-                disabled={!bookingData.checkIn || !bookingData.checkOut || !bookingData.roomType || isBooking}
-              >
-                {isBooking ? (
-                  <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    Processing Booking...
-                  </>
-                ) : (
-                  'Submit Booking Request'
-                )}
-              </Button>
+              <div className="space-y-3">
+                <Button 
+                  onClick={handleBooking}
+                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  disabled={!bookingData.checkIn || !bookingData.checkOut || !bookingData.roomType || isBooking}
+                >
+                  {isBooking ? (
+                    <>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                      Processing Booking...
+                    </>
+                  ) : (
+                    'Submit Booking Request'
+                  )}
+                </Button>
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={handleBookingAndPay}
+                  disabled={!staySummary || isPaying}
+                >
+                  {isPaying ? 'Opening Payment...' : 'Pay Now with Chapa'}
+                </Button>
+              </div>
             </CardContent>
           </Card>
 
           {/* Available Rooms */}
           <div className="space-y-6">
-            <h3 className="text-2xl font-bold">Available Rooms</h3>
+            <div className="flex items-center justify-between">
+              <h3 className="text-2xl font-bold">Available Rooms</h3>
+              <p className="text-sm text-muted-foreground">
+                Select a room to see details and pricing.
+              </p>
+            </div>
             
             {rooms.map((room) => (
-              <Card key={room.id} className={`cursor-pointer transition-all duration-200 ${
+              <Card
+                key={room.id}
+                className={`cursor-pointer professional-card border-2 transition-all duration-200 ${
                 selectedRoom?.id === room.id 
-                  ? 'ring-2 ring-blue-500 shadow-lg' 
-                  : 'hover:shadow-md'
-              }`} onClick={() => setSelectedRoom(room)}>
+                  ? 'ring-2 ring-primary shadow-luxury' 
+                  : 'hover:border-primary/30'
+              }`}
+                onClick={() => {
+                  setSelectedRoom(room);
+                  setBookingData(prev => ({
+                    ...prev,
+                    roomType: room.type,
+                  }));
+                }}
+              >
                 <CardContent className="p-6">
                   <div className="flex gap-4">
                     <img 
@@ -453,7 +574,15 @@ export const RoomBooking: React.FC = () => {
                         <Badge variant={room.available ? "default" : "destructive"}>
                           {room.available ? "Available" : "Unavailable"}
                         </Badge>
-                        <Button size="sm" variant="outline">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDetailsRoom(room);
+                            setIsDetailsOpen(true);
+                          }}
+                        >
                           View Details
                         </Button>
                       </div>
@@ -464,6 +593,131 @@ export const RoomBooking: React.FC = () => {
             ))}
           </div>
         </div>
+
+        {/* Room Details Dialog */}
+        <Dialog
+          open={isDetailsOpen && !!detailsRoom}
+          onOpenChange={(open) => {
+            setIsDetailsOpen(open);
+            if (!open) {
+              setDetailsRoom(null);
+            }
+          }}
+        >
+          <DialogContent className="max-w-2xl md:max-w-3xl">
+            {detailsRoom && (
+              <>
+                <DialogHeader>
+                  <DialogTitle className="flex items-center justify-between gap-4">
+                    <span>{detailsRoom.name}</span>
+                    <Badge variant="outline" className="flex items-center gap-1">
+                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                      <span>{detailsRoom.rating}</span>
+                    </Badge>
+                  </DialogTitle>
+                  <DialogDescription>
+                    A closer look at this room&apos;s features, amenities, and pricing.
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-6">
+                  <div className="overflow-hidden rounded-xl">
+                    <img
+                      src={detailsRoom.image}
+                      alt={detailsRoom.name}
+                      className="w-full h-64 object-cover"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-3">
+                      <h4 className="font-semibold">Room Overview</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Enjoy a{" "}
+                        {detailsRoom.type === 'standard'
+                          ? 'comfortable standard room ideal for short stays and business trips.'
+                          : detailsRoom.type === 'deluxe'
+                          ? 'spacious deluxe room with additional seating and balcony access.'
+                          : 'luxurious executive suite with separate living area and premium amenities.'}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge variant="secondary">
+                          {detailsRoom.capacity} guest{detailsRoom.capacity > 1 ? 's' : ''}
+                        </Badge>
+                        <Badge variant="secondary">
+                          {detailsRoom.type === 'suite'
+                            ? 'King bed'
+                            : detailsRoom.type === 'deluxe'
+                            ? 'Queen bed'
+                            : 'Double bed'}
+                        </Badge>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="font-semibold">Pricing</h4>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-2xl font-bold text-primary">
+                          {detailsRoom.price} ETB
+                        </span>
+                        <span className="text-sm text-muted-foreground">per night</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Taxes and additional services (spa, transport, etc.) are calculated
+                        separately at check-in.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Amenities</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {detailsRoom.amenities.map((amenity) => (
+                        <div
+                          key={amenity}
+                          className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card px-3 py-1 text-xs text-muted-foreground"
+                        >
+                          {getAmenityIcon(amenity)}
+                          <span>{amenity}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-3 justify-end">
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setIsDetailsOpen(false);
+                        setDetailsRoom(null);
+                      }}
+                    >
+                      Close
+                    </Button>
+                    <Button
+                      onClick={() => {
+                        if (detailsRoom) {
+                          setSelectedRoom(detailsRoom);
+                          setBookingData((prev) => ({
+                            ...prev,
+                            roomType: detailsRoom.type,
+                          }));
+                          setIsDetailsOpen(false);
+                          setDetailsRoom(null);
+                          document
+                            .getElementById('rooms')
+                            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                      }}
+                    >
+                      Select This Room
+                    </Button>
+                  </div>
+                </div>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
 
         {/* Success Dialog */}
         <Dialog open={isBookingSuccess} onOpenChange={setIsBookingSuccess}>
@@ -498,8 +752,11 @@ export const RoomBooking: React.FC = () => {
                   variant="outline"
                   onClick={() => {
                     setIsBookingSuccess(false);
-                    // Scroll to top of booking section
-                    document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth' });
+                    setBookingData(initialBookingData);
+                    setSelectedRoom(null);
+                    document
+                      .getElementById('rooms')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
                   className="flex-1"
                 >

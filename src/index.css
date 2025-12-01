@@ -236,21 +236,51 @@ All colors MUST be HSL.
     @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-luxury;
   }
 
+  /* Section shell used across homepage sections */
+  .section-shell {
+    @apply py-16 sm:py-20;
+  }
+
+  .section-inner {
+    @apply container-responsive;
+  }
+
+  .section-header {
+    @apply text-center mb-8 sm:mb-16;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4;
+  }
+
+  /* Soft entrance animations */
   .fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
+    animation: fadeIn 700ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  }
+
+  .fade-in-delayed {
+    animation: fadeIn 800ms cubic-bezier(0.19, 1, 0.22, 1) 120ms forwards;
   }
 
   .slide-up {
-    animation: slideUp 0.8s ease-out forwards;
+    animation: slideUp 800ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  }
+
+  .slide-up-delayed {
+    animation: slideUp 850ms cubic-bezier(0.19, 1, 0.22, 1) 140ms forwards;
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes slideUp {
-    from { opacity: 0; transform: translateY(40px); }
+    from { opacity: 0; transform: translateY(32px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -261,7 +291,7 @@ All colors MUST be HSL.
 
   /* Enhanced Typography */
   .text-hero {
-    @apply text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight;
+    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight;
   }
 
   .text-section {
